@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "routes": {
+      "$routeId": {
+        ".read": true,
+        "metadata": {
+          ".write": false
+        },
+        "pings": {
+          "$pingId": {
+            ".write": "newData.hasChildren(['id', 'routeId', 'stopId', 'reporterName', 'type', 'crowding', 'timestampMillis'])",
+            ".validate": "newData.child('routeId').val() === $routeId"
+          }
+        },
+        "alerts": {
+          "$alertId": {
+            ".write": "newData.hasChildren(['id', 'routeId', 'stopId', 'title', 'body', 'severity', 'source', 'reportedAtMillis'])",
+            ".validate": "newData.child('routeId').val() === $routeId"
+          }
+        }
+      }
+    }
+  }
+}
